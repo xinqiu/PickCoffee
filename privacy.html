@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PickCoffee 隐私政策</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f4ef;
+      --text: #241f1a;
+      --muted: #6f655b;
+      --card: #fffdf9;
+      --line: #ded6cc;
+      --accent: #7b4a2d;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171412;
+        --text: #f5eee7;
+        --muted: #c2b5a8;
+        --card: #211c18;
+        --line: #3a312b;
+        --accent: #d3a178;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    main {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+
+    header {
+      padding: 32px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 40px 0 12px;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    p, li {
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    section {
+      padding: 0 4px;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    .meta {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .summary {
+      margin-top: 20px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PickCoffee 隐私政策</h1>
+      <p class="meta">生效日期：2026 年 5 月 27 日</p>
+      <p class="summary">
+        PickCoffee 是一款咖啡豆库存与消耗记录工具。我们尽量减少数据收集：咖啡豆资料和消耗记录默认保存在你的设备上；只有当你主动使用 AI 包装识别功能时，相关包装图片和识别请求才会发送到你在 App 中配置的多模态模型服务。
+      </p>
+    </header>
+
+    <section>
+      <h2>1. 我们收集或处理的数据</h2>
+      <p>PickCoffee 会在本地处理以下由你主动输入或生成的数据：</p>
+      <ul>
+        <li>咖啡豆信息：烘焙商、咖啡豆名称、产地、烘焙日期、烘焙方式、处理法、重量、剩余重量、风味描述。</li>
+        <li>消耗记录：消耗日期、消耗克数、咖啡豆名称快照、烘焙商快照。</li>
+        <li>AI 配置信息：API Endpoint、API key、模型名称、Reasoning 开关，以及可选的 Cloudflare R2 图床配置。</li>
+        <li>包装照片：仅在你通过拍照或相册选择图片，并主动发起 AI 识别时处理。</li>
+      </ul>
+
+      <h2>2. 数据用途</h2>
+      <p>这些数据用于提供 PickCoffee 的核心功能，包括：</p>
+      <ul>
+        <li>识别咖啡包装信息并填入表单。</li>
+        <li>保存和展示咖啡豆库存、余量和养豆天数。</li>
+        <li>记录每次咖啡消耗，并自动扣减库存。</li>
+        <li>生成消耗日历和每日消耗汇总。</li>
+        <li>保存你配置的 AI 服务参数，以便后续继续使用 AI 识别功能。</li>
+      </ul>
+
+      <h2>3. 相机与照片权限</h2>
+      <p>PickCoffee 会请求相机权限，用于拍摄咖啡豆包装标签并自动识别添加信息。PickCoffee 会请求照片访问权限，用于选择咖啡豆包装照片并自动识别添加信息。</p>
+      <p>我们不会读取与你选择或拍摄的咖啡包装识别无关的照片，也不会在后台访问你的相机或照片图库。</p>
+
+      <h2>4. AI 识别与第三方服务</h2>
+      <p>PickCoffee 支持连接 OpenAI-compatible 的多模态模型服务。AI 识别功能由你主动触发，App 会把你选择的包装照片和用于提取结构化信息的提示词发送到你配置的 API Endpoint。</p>
+      <p>如果你启用了 R2 图床上传，App 会先将压缩后的包装照片上传到你配置的 Cloudflare R2 存储，再把公开图片 URL 发送给模型服务进行识别。如果你关闭 R2 上传，App 会将压缩后的图片以请求内容的一部分发送给模型服务。</p>
+      <p>第三方 AI 服务和 Cloudflare R2 对数据的处理，取决于你配置和使用的对应服务条款与隐私政策。请在配置前确认这些服务如何保存、使用或删除你的数据。</p>
+
+      <h2>5. 数据是否会用于追踪或广告</h2>
+      <p>PickCoffee 当前不包含广告 SDK，不使用第三方广告服务，不进行跨 App 或跨网站追踪，也不会出售你的个人数据。</p>
+      <p>PickCoffee 当前不要求注册账号，也不主动收集姓名、电话号码、联系人、精确位置、支付信息或健康数据。</p>
+
+      <h2>6. 本地存储、保留与删除</h2>
+      <p>咖啡豆资料、消耗记录和 AI 配置信息默认保存在你的设备上的 App 数据中，保留时间由你管理。</p>
+      <p>你可以在 App 内删除咖啡豆库存信息或撤回并删除消耗记录。你也可以通过卸载 App 删除保存在设备上的 PickCoffee 数据。已经发送到你配置的第三方 AI 服务或 R2 存储中的数据，需要根据对应服务提供的管理方式进行删除。</p>
+
+      <h2>7. 数据共享</h2>
+      <p>除你主动使用 AI 识别功能时向你配置的多模态模型服务发送识别请求，或在启用 R2 上传时向你配置的 Cloudflare R2 存储上传图片外，PickCoffee 不会主动把你的咖啡豆资料、消耗记录或照片发送给开发者服务器。</p>
+
+      <h2>8. 安全</h2>
+      <p>我们会尽量采用系统提供的权限控制和数据存储能力来保护你的数据。但任何本地设备、网络传输或第三方服务都无法保证绝对安全。请妥善保管你的 API key、R2 Access Key ID 和 Secret Access Key，不要与他人共享。</p>
+
+      <h2>9. 儿童隐私</h2>
+      <p>PickCoffee 面向一般咖啡爱好者使用，并非专为儿童设计。我们不会有意收集儿童个人信息。</p>
+
+      <h2>10. 政策更新</h2>
+      <p>如果 PickCoffee 的功能、数据处理方式或第三方服务集成发生变化，我们可能会更新本隐私政策。更新后的政策会发布在本页面，并修改生效日期。</p>
+
+      <h2>11. 联系我们</h2>
+      <p>如果你对本隐私政策或数据处理方式有任何问题，请通过 App Store 商品页提供的开发者联系方式与我们联系。</p>
+    </section>
+
+    <footer>
+      <p>Copyright © 2026 PickCoffee. All rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>
